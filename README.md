@@ -1,21 +1,48 @@
-# Technical Projects
+# Analytics and AI Projects
 
-This portfolio presents three technical projects spanning information retrieval, mobile systems, and data analytics. It documents their architecture, engineering decisions, evaluation results, and selected code excerpts. Pink Anchor and its Android client are in daily use; their production repositories remain private to protect live configuration and personal data. Chat Archive Viewer is open source, with a live demo.
+This portfolio presents four projects spanning data analytics, information retrieval, and mobile systems. It documents their methods, architecture, engineering decisions, evaluation results, and selected code excerpts. The Vancouver Land Value Index is published as an interactive Tableau dashboard. Pink Anchor and its Android client are in daily use; their production repositories remain private to protect live configuration and personal data. Chat Archive Viewer is open source, with a live demo.
 
-Specified, designed, tested, deployed, and operated these systems, directing AI coding agents to write the code.
-**Technical evidence:** [Retrieval evaluation: methodology and results](docs/retrieval-evaluation.md) · [Python hybrid search implementation](excerpts/hybrid_search.py)
+Built the land value index in SQL and Tableau. Specified, designed, tested, deployed, and operated the three software systems, directing AI coding agents to write the code.
+
+**Evidence:** [Land value index: method, results and SQL](docs/vancouver-land-value-index.md) · [Interactive dashboard](https://public.tableau.com/app/profile/yuanwei.zhao/viz/VancouverLandValueIndex2020-2026/VancouverLandValues) · [Retrieval evaluation: methodology and results](docs/retrieval-evaluation.md) · [Python hybrid search implementation](excerpts/hybrid_search.py)
 
 ## Quick Navigation
 
-- **Offline Retrieval Evaluation ([docs/retrieval-evaluation.md](docs/retrieval-evaluation.md) · [excerpts/retrieval_eval.py](excerpts/retrieval_eval.py))**: Frozen evaluation across 73 real-use queries with blind re-labelling (weighted κ = 0.79). Hybrid search improved nDCG@5 by **+14%** (0.602 → 0.687 on 44 relevant queries, paired-bootstrap 95% CI above zero); a 2-fold cross-validated confidence gate cut embedding calls by **23%** and mean latency by **148 ms** (655 → 507 ms) with no significant quality loss.
+- **Land Value Index ([docs/vancouver-land-value-index.md](docs/vancouver-land-value-index.md) · [excerpts/vancouver_land_value_index.sql](excerpts/vancouver_land_value_index.sql) · [Dashboard](https://public.tableau.com/app/profile/yuanwei.zhao/viz/VancouverLandValueIndex2020-2026/VancouverLandValues))**: Matched-property index (2020 = 100) built in SQL from 1.55 million open property tax records and published as an interactive Tableau dashboard. Between the 2020 and 2026 rolls, assessed land value rose **18%** in residential zones but fell **23%** in industrial zones.
+- **Offline Retrieval Evaluation ([docs/retrieval-evaluation.md](docs/retrieval-evaluation.md) · [excerpts/retrieval_eval.py](excerpts/retrieval_eval.py))**: Frozen evaluation across 73 hand-labelled real-use queries, with blind re-labelling (weighted κ = 0.79). Hybrid search improved nDCG@5 by **+14%** over keyword search (0.602 → 0.687 on the 44 queries with relevant results; paired-bootstrap 95% CI of the gain 0.02 to 0.15); a 2-fold cross-validated confidence gate cut embedding calls by **23%** and mean latency by **148 ms** (655 → 507 ms) with no detectable change in nDCG@5.
 - **System Design & Code Excerpts ([docs/memory-system.md](docs/memory-system.md) · [excerpts/hybrid_search.py](excerpts/hybrid_search.py))**: SQLite FTS5 + vector retrieval scoring, write-pipeline filters, WorkManager health-sync worker, and automated monthly restore drills.
 - **Full Open-Source Project ([chat-archive-viewer](https://github.com/QithYang/chat-archive-viewer) · [Live Demo](https://qithyang.github.io/chat-archive-viewer/))**: Local-only browser analytics dashboard (IndexedDB, zero server uploads) with pure-function metrics and 12 automated `node --test` unit tests.
 
 | Project | Period | What it is |
 |---|---|---|
+| [Vancouver Land Value Index](#vancouver-land-value-index) | Dec 2026 | Matched-property land value index from open property tax records |
 | [Pink Anchor](#pink-anchor) | Feb 2026 – present | Self-hosted memory and data service for AI assistants |
 | [Pink Anchor for Android](#pink-anchor-for-android) | Mar 2026 – present | Mobile client for Pink Anchor, with a health data pipeline |
 | [Chat Archive Viewer](#chat-archive-viewer) | May 2026 – present | Analytics dashboard and reader for exported AI chats |
+
+---
+
+## Vancouver Land Value Index
+
+**Matched-property land value index from open property tax records** · Dec 2026
+
+Stack: SQL (DuckDB), Tableau Public · [Interactive dashboard](https://public.tableau.com/app/profile/yuanwei.zhao/viz/VancouverLandValueIndex2020-2026/VancouverLandValues)
+
+- Built a matched-property land value index (2020 = 100) in SQL from 1.55 million open property tax records and published it as an interactive Tableau dashboard by zoning.
+- Matched every property to its own 2020 record by folio and kept its 2020 zoning, so the mix of properties stays fixed and the new residential zoning classes in the 2023 roll do not break the series.
+- Found that assessed land value rose 18% in residential zones but fell 23% in industrial zones between the 2020 and 2026 rolls.
+
+<p align="center"><a href="https://public.tableau.com/app/profile/yuanwei.zhao/viz/VancouverLandValueIndex2020-2026/VancouverLandValues"><img src="assets/land-value-dashboard.png" width="720" alt="Dashboard: assessed land value index by zoning, 2020 to 2026, and the change since 2020 for each zone"></a></p>
+
+*The published dashboard. Selecting a bar shows one zone's trend.*
+
+Method, results by year and how to reproduce them: **[docs/vancouver-land-value-index.md](docs/vancouver-land-value-index.md)**.
+
+### Code excerpt
+
+| File | Shows |
+|---|---|
+| [vancouver_land_value_index.sql](excerpts/vancouver_land_value_index.sql) | Base-year table, folio join, fixed-base index, export for Tableau |
 
 ---
 

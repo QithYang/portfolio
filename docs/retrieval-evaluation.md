@@ -9,6 +9,8 @@ Pink Anchor ranks memories with a hybrid model: BM25 full-text relevance, embedd
 | Embedding call rate (73 queries) | 100% | 77% | −23% |
 | Mean latency (73 queries) | 655 ms | 507 ms | −148 ms (−212 to −88) |
 
+Differences and intervals are computed on unrounded scores, so a difference can differ in the last digit from the gap between the rounded columns.
+
 How it was tested
 - 73 real queries from daily use. Queries and results were frozen, and the gate's test plan was written down before any gate numbers were run; the final figures re-run that plan unchanged on the final labels.
 - All relevance labels were assigned by hand; 53 were re-labelled blind in a second round by the same annotator (intra-rater weighted κ = 0.79, 95% CI 0.64 to 0.89).
